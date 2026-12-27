@@ -280,7 +280,46 @@ export function Preloader({ onComplete }: PreloaderProps) {
       />
 
       <div className="preloader-inner preloader-inner--winter">
+        <div className="preloader-header">
+          <p className="preloader-name" aria-label={RESUME_DATA.identity.fullName}>
+            {words.map((word, wIdx) => (
+              <span key={wIdx} className="preloader-word">
+                {word.split('').map((char, cIdx) => {
+                  const index = charCounter++;
+                  return (
+                    <span
+                      key={cIdx}
+                      className="preloader-char"
+                      style={{ '--char-index': index } as React.CSSProperties}
+                    >
+                      {char}
+                    </span>
+                  );
+                })}
+              </span>
+            ))}
+          </p>
+
+          <p className="preloader-role">
+            {RESUME_DATA.identity.title} &middot; IBM i (AS400) &amp; Java
+          </p>
+
+          <div className="preloader-progress-wrap">
+            <div className="preloader-progress-meta">
+              <span>WINTER EDITION &middot; LOADING</span>
+              <span>{progress}%</span>
+            </div>
+            <div className="preloader-progress-track">
+              <div
+                className="preloader-progress-fill"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
+        </div>
+
         <div className="preloader-character-wrap">
+          <div className="preloader-snow-shadow" aria-hidden="true" />
           <img
             src="/avatar-suit.png"
             alt="Saranya S portrait"
@@ -289,43 +328,27 @@ export function Preloader({ onComplete }: PreloaderProps) {
             height={1344}
           />
         </div>
-
-        <p className="preloader-name" aria-label={RESUME_DATA.identity.fullName}>
-          {words.map((word, wIdx) => (
-            <span key={wIdx} className="preloader-word">
-              {word.split('').map((char, cIdx) => {
-                const index = charCounter++;
-                return (
-                  <span
-                    key={cIdx}
-                    className="preloader-char"
-                    style={{ '--char-index': index } as React.CSSProperties}
-                  >
-                    {char}
-                  </span>
-                );
-              })}
-            </span>
-          ))}
-        </p>
-
-        <p className="preloader-role">
-          {RESUME_DATA.identity.title} &middot; IBM i (AS400) &amp; Java
-        </p>
-
-        <div className="preloader-progress-wrap">
-          <div className="preloader-progress-meta">
-            <span>WINTER EDITION &middot; LOADING</span>
-            <span>{progress}%</span>
-          </div>
-          <div className="preloader-progress-track">
-            <div
-              className="preloader-progress-fill"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
-        </div>
       </div>
+
+      {/* Foreground snow lip wrapping cleanly across the bottom edge so her feet rest in the snow */}
+      <svg
+        className="preloader-snow-foreground"
+        viewBox="0 0 1440 36"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="snowForegroundGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#f1f7ff" stopOpacity="0.92" />
+            <stop offset="55%" stopColor="#d7e8fb" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#aac8eb" stopOpacity="0.98" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M0,18 C180,8 340,26 540,16 C720,7 910,25 1110,15 C1270,7 1370,19 1440,14 L1440,36 L0,36 Z"
+          fill="url(#snowForegroundGrad)"
+        />
+      </svg>
     </div>
   );
 }

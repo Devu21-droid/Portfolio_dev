@@ -1,19 +1,22 @@
 /* ==========================================================================
-   1. WINTER LOADING EXPERIENCE (10s TIMER + SNOWFALL + SANTA CAP)
+   1. WINTER LOADING EXPERIENCE (10s TIMER + SNOWFALL + GROUNDED AVATAR)
    ========================================================================== */
 .preloader {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
   background: radial-gradient(
     circle at 50% 42%,
     #111726 0%,
     #080a0f 55%,
     #050608 100%
   );
-  padding: clamp(0.75rem, 2.5vw, 1.75rem);
+  padding: clamp(0.85rem, 3dvh, 2.25rem) clamp(0.75rem, 2.5vw, 1.75rem) 0;
+  overflow: hidden;
   transition:
     opacity 0.65s var(--ease-expo),
     visibility 0.65s var(--ease-expo),
@@ -46,63 +49,95 @@
 .preloader-inner {
   position: relative;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(0.25rem, 1dvh, 0.75rem);
+  width: min(100%, 42rem);
+  height: 100%;
+  text-align: center;
+}
+
+.preloader-header {
+  position: relative;
+  z-index: 4;
   display: grid;
   justify-items: center;
-  gap: clamp(0.5rem, 1.5dvh, 1.1rem);
-  width: min(100%, 42rem);
-  text-align: center;
+  gap: clamp(0.4rem, 1.1dvh, 0.85rem);
+  width: 100%;
+  margin-top: auto;
 }
 
 /*
  * Responsive Character Container:
- * - Scales prominently across desktop, tablet, and mobile via clamp() & aspect-ratio.
- * - Zero circular ring, border, or border-radius frame around the image.
+ * - Anchored cleanly at the bottom snow bank with name + loading above.
+ * - Grounded stance (no mid-air float) with contact shadow + foreground snow overlap.
  */
 .preloader-character-wrap {
   position: relative;
-  height: clamp(19rem, 58dvh, 36rem);
-  max-width: min(88vw, 24rem);
+  z-index: 2;
+  height: clamp(19rem, 62dvh, 38rem);
+  max-width: min(88vw, 25rem);
   width: auto;
   aspect-ratio: 756 / 1344;
   display: block;
-  filter: drop-shadow(0 24px 44px rgba(2, 12, 27, 0.65));
+  margin-bottom: -2px;
+  filter: drop-shadow(0 20px 38px rgba(2, 12, 27, 0.62));
 }
 
-@media (max-height: 680px) {
+@media (max-height: 740px) {
   .preloader-character-wrap {
-    height: clamp(12rem, 48dvh, 22rem);
+    height: clamp(14rem, 56dvh, 25rem);
   }
 }
 
-@media (max-height: 460px) {
+@media (max-height: 540px) {
   .preloader-character-wrap {
-    height: clamp(8.5rem, 42dvh, 13rem);
+    height: clamp(9.5rem, 48dvh, 14.5rem);
   }
+}
+
+.preloader-snow-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 48%;
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(10, 25, 47, 0.55) 0%,
+    rgba(15, 34, 62, 0.25) 55%,
+    transparent 80%
+  );
+  z-index: 1;
+  pointer-events: none;
 }
 
 .preloader-character-img {
+  position: relative;
+  z-index: 2;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  transform: translateY(3.8%);
   user-select: none;
   -webkit-user-drag: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .preloader-character-wrap {
-    animation: character-gentle-float 3.6s ease-in-out infinite;
-  }
-}
-
-@keyframes character-gentle-float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
+.preloader-snow-foreground {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(12px, 1.8dvh, 18px);
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 -2px 8px rgba(191, 224, 255, 0.35));
 }
 
 .preloader-name {
