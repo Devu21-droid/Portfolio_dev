@@ -964,28 +964,43 @@
    ========================================================================== */
 .skills-layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
+}
+
+.skills-layout > *,
+.about-grid > *,
+.projects-grid > *,
+.contact-grid > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 @media (min-width: 1024px) {
   .skills-layout {
-    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: stretch;
   }
 }
 
 .skills-3d-stage {
   position: relative;
-  min-height: 300px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 200px;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   display: grid;
-  place-items: end start;
-  padding: 1.35rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  justify-items: start;
+  padding: clamp(0.85rem, 3vw, 1.35rem);
 }
 
 @media (min-width: 1024px) {
   .skills-3d-stage {
+    height: 100%;
     min-height: 460px;
     aspect-ratio: auto;
   }
@@ -1002,8 +1017,10 @@
 .skills-3d-caption {
   position: relative;
   z-index: 2;
+  width: 100%;
   max-width: 28rem;
-  padding: 0.9rem 1.1rem;
+  min-width: 0;
+  padding: clamp(0.75rem, 2.5vw, 0.9rem) clamp(0.85rem, 3vw, 1.1rem);
   border-radius: var(--radius-md);
   background: rgba(8, 10, 16, 0.8);
   border: 1px solid var(--border-mid);
